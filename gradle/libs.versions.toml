@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 android-gradle = "9.4.0"
 android-compile-sdk = "37"
 android-min-sdk = "21"
@@ -7,19 +7,19 @@ android-min-sdk = "21"
 # (detekt.yml) and rule behavior change between alphas, so each bump is
 # a deliberate upgrade that reviews its changelog and re-runs the full
 # gate - never a silent version drift.
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 kover = "0.9.11"
 build-time-tracker = "5.0.2"
 git-versioning = "7.0.0"
-resources = "0.16.2"
+resources = "0.17.0"
 versions-plugin = "0.65.0"
 maven-publish = "0.37.0"
 binary-compatibility-validator = "0.18.2"
-ktor = "3.6.1"
+ktor = "3.6.2"
 xmpcore = "2.0.2"
 kotlinx-datetime = "0.8.0"
 kotlinx-io = "0.9.3"
-kotlinx-browser = "0.5.0"
+kotlinx-browser = "0.6.1"
 pako = "2.1.0"
 
 [libraries]
