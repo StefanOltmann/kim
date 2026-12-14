@@ -122,7 +122,7 @@ public object PngMetadataCopyUtil {
              * delete (the file held by a virus scanner, say) must not
              * mask the original failure, so its outcome is discarded.
              */
-            runCatching {
+            val _ = runCatching {
                 if (SystemFileSystem.exists(tempFilePath))
                     SystemFileSystem.delete(tempFilePath)
             }

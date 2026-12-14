@@ -59,7 +59,7 @@ class MetadataParsingBenchmarkTest {
 
             /* Warmup: JIT compilation, so the measured passes see steady state. */
             repeat(warmupPasses) {
-                runCatching { Kim.readMetadata(bytes) }
+                val _ = runCatching { Kim.readMetadata(bytes) }
             }
 
             /*
@@ -81,7 +81,7 @@ class MetadataParsingBenchmarkTest {
             val start = TimeSource.Monotonic.markNow()
 
             repeat(measuredPasses) {
-                runCatching { Kim.readMetadata(bytes) }
+                val _ = runCatching { Kim.readMetadata(bytes) }
             }
 
             measured += start.elapsedNow()
@@ -105,7 +105,7 @@ class MetadataParsingBenchmarkTest {
             val singleStart = TimeSource.Monotonic.markNow()
 
             repeat(singlePhotoPasses) {
-                runCatching { Kim.readMetadata(bytes) }
+                val _ = runCatching { Kim.readMetadata(bytes) }
             }
 
             val perPhoto = singleStart.elapsedNow().inWholeMicroseconds / singlePhotoPasses

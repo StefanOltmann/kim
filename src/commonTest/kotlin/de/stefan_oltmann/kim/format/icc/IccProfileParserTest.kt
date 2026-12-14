@@ -349,7 +349,20 @@ class IccProfileParserTest {
 
             "para".forEachIndexed { index, char -> rtrcValue[index] = char.code.toByte() }
 
+            val entryValues = entries.map { entry ->
+                when (entry.signature) {
+                    "desc" -> descValue
+                    "cprt" -> cprtValue
+                    "wtpt" -> wtptValue
+                    else -> rtrcValue
+                }
+            }
+
             val values = descValue + cprtValue + wtptValue + rtrcValue
+
+            val valueOffsets = entryValues.runningFold(valueAreaOffset) { offset, value ->
+                offset + value.size
+            }
 
             val bytes = ByteArray(128 + tagTableSize + values.size)
 
@@ -364,29 +377,20 @@ class IccProfileParserTest {
 
             writeUInt32(bytes, 128, entries.size)
 
-            var valueOffset = valueAreaOffset
-
             entries.forEachIndexed { index, entry ->
 
                 val entryOffset = 132 + index * 12
+                val value = entryValues[index]
+                val valueOffset = valueOffsets[index]
 
                 entry.signature.forEachIndexed { charIndex, char ->
                     bytes[entryOffset + charIndex] = char.code.toByte()
-                }
-
-                val value = when (entry.signature) {
-                    "desc" -> descValue
-                    "cprt" -> cprtValue
-                    "wtpt" -> wtptValue
-                    else -> rtrcValue
                 }
 
                 writeUInt32(bytes, entryOffset + 4, valueOffset)
                 writeUInt32(bytes, entryOffset + 8, value.size)
 
                 value.copyInto(bytes, valueOffset)
-
-                valueOffset += value.size
             }
 
             bytes
@@ -418,5 +422,4 @@ class IccProfileParserTest {
             const val FIELD_SIZE: Int = 4
         }
     }
-
 }

@@ -167,7 +167,7 @@ public object JpegSegmentAnalyzer {
 
                     /* The structural EOI ends the whole scan. */
 
-                    onSegment(
+                    val _ = onSegment(
                         JpegSegmentInfo(
                             offset = positionCounter - 2,
                             marker = EOI_MARKER,
@@ -242,14 +242,16 @@ public object JpegSegmentAnalyzer {
                     )
                         return
 
-                    if (trailingBytes.endsWithEoiMarker)
-                        onSegment(
+                    if (trailingBytes.endsWithEoiMarker) {
+
+                        val _ = onSegment(
                             JpegSegmentInfo(
                                 offset = positionCounter + trailingBytes.count - 2,
                                 marker = EOI_MARKER,
                                 length = 2
                             )
                         )
+                    }
 
                     break
                 }
@@ -279,11 +281,10 @@ public object JpegSegmentAnalyzer {
 
                 val eoiMarker = byteReader.read2BytesAsInt("EOI", JPEG_BYTE_ORDER)
 
+                /* Write the EOI marker if it's really there. */
                 if (eoiMarker == EOI_MARKER) {
 
-                    /* Write the EOI marker if it's really there. */
-
-                    onSegment(
+                    val _ = onSegment(
                         JpegSegmentInfo(
                             offset = positionCounter - 2,
                             marker = EOI_MARKER,
