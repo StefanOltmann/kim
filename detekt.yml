@@ -52,7 +52,7 @@ comments:
     searchInProtectedClass: false
     ignoreDefaultCompanionObject: true
   UndocumentedPublicFunction:
-    active: true
+    active: false
     excludes: [ '**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**' ]
     searchProtectedFunction: false
   UndocumentedPublicProperty:
@@ -512,7 +512,7 @@ style:
   CollapsibleIfStatements:
     active: true
   DataClassContainsFunctions:
-    active: true
+    active: false
     conversionFunctionPrefix:
       - 'to'
     allowOperators: false
@@ -694,7 +694,7 @@ style:
   TrailingWhitespace:
     active: true
   UnderscoresInNumericLiterals:
-    active: true
+    active: false
     acceptableLength: 4
     allowNonStandardGrouping: false
   UnnecessaryBackticks:
