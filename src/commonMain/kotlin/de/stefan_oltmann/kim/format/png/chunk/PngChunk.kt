@@ -51,24 +51,12 @@ public open class PngChunk(
 
     init {
 
-        val propertyBits = BooleanArray(4)
+        val propertyMask = 1 shl 5
 
-        var shift = 24
-
-        for (i in 0..3) {
-
-            val theByte = 0xFF and (type.intValue shr shift)
-
-            shift -= 8
-
-            val theMask = 1 shl 5
-            propertyBits[i] = theByte and theMask > 0
-        }
-
-        ancillary = propertyBits[0]
-        isPrivate = propertyBits[1]
-        reserved = propertyBits[2]
-        safeToCopy = propertyBits[3]
+        ancillary = ((type.intValue shr 24) and propertyMask) != 0
+        isPrivate = ((type.intValue shr 16) and propertyMask) != 0
+        reserved = ((type.intValue shr 8) and propertyMask) != 0
+        safeToCopy = (type.intValue and propertyMask) != 0
     }
 
     override fun toString(): String =
